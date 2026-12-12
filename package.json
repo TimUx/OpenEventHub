@@ -60,7 +60,6 @@
     "typescript-eslint": "^8.72.0"
   },
   "overrides": {
-    "effect": "^3.22.1",
-    "postcss": "^8.5.35"
+    "effect": "^3.22.1"
   }
 }
