@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.28.4] - 2026-12-12
+
+### Changed
+
+- Updated dependencies: @nestjs/platform-express 12.5.0, graphql 17.1.0, autoprefixer 10.6.2, @types/react-dom 19.3.0 and supertest 7.3.2
+- Forced `effect` to ^3.22.1 via npm override (ReDoS advisory in the version pinned by Prisma)
+- Aligned platform and service package/image versions for the patch release
+
 ## [0.28.3] - 2026-11-15
 
 ### Changed
