@@ -1,6 +1,6 @@
 {
   "name": "@openeventhub/worker",
-  "version": "0.28.4",
+  "version": "0.28.5",
   "private": true,
   "description": "OpenEventHub worker (geocoding and shared background jobs)",
   "type": "module",

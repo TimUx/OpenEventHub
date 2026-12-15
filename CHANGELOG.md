@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.28.5] - 2026-12-15
+
+### Changed
+
+- Updated dependencies: ioredis 6.1.1 (major), @nestjs/core 12.6.3, bullmq 6.7, prettier 3.10.2 and @types/react 19.3.3
+- Aligned platform and service package/image versions for the patch release
+
 ## [0.28.4] - 2026-12-12
 
 ### Changed
