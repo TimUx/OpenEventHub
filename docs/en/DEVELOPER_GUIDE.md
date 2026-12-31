@@ -11,7 +11,7 @@ Documentation under `docs/` is binding — if code and docs diverge, change the 
 - API First · Plugin First · AI First · Container First
 - One milestone at a time (`docs/ROADMAP.md`)
 - No host runtime dependency for **running** the platform (Docker only)
-- Host Node 20+ is optional for contributor tooling; prefer `npm run tools:*`
+- Host Node 22.13+ is optional for contributor tooling; prefer `npm run tools:*`
 
 ## Repository layout
 
@@ -114,7 +114,7 @@ npm run tools:test
 npm run verify:plugins    # plugin.json + createPlugin smoke check
 ```
 
-With a local Node ≥ 20.11:
+With a local Node ≥ 22.13 (22.x) or ≥ 24:
 
 ```bash
 npm ci

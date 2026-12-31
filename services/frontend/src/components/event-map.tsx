@@ -46,11 +46,16 @@ export function EventMap({
   const layerRef = useRef<L.LayerGroup | null>(null);
   const markersRef = useRef<Map<string, L.Marker>>(new Map());
   const onSelectRef = useRef(onSelect);
+  const selectedIdRef = useRef(selectedId);
   const detailLabelRef = useRef(detailLabel);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
   }, [onSelect]);
+
+  useEffect(() => {
+    selectedIdRef.current = selectedId;
+  }, [selectedId]);
 
   useEffect(() => {
     detailLabelRef.current = detailLabel;
@@ -121,6 +126,17 @@ export function EventMap({
     }
 
     map.invalidateSize();
+
+    // Markers were rebuilt: restore the selection (e.g. a deep link that was set before loading).
+    const selected = selectedIdRef.current
+      ? markersRef.current.get(selectedIdRef.current)
+      : undefined;
+    if (selected) {
+      map.setView(selected.getLatLng(), Math.max(map.getZoom(), 14), { animate: false });
+      selected.setIcon(markerIcon(true));
+      selected.openPopup();
+      return;
+    }
 
     if (latLngs.length === 1) {
       map.setView(latLngs[0]!, 14, { animate: true });

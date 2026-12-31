@@ -11,7 +11,7 @@ Dokumentation unter `docs/` ist verbindlich — weichen Code und Docs voneinande
 - API First · Plugin First · AI First · Container First
 - Genau ein Milestone gleichzeitig (`docs/ROADMAP.md`)
 - Keine Host-Runtime-Abhängigkeit für den **Betrieb** der Plattform (nur Docker)
-- Host-Node 20+ ist optional für Contributor-Tooling; bevorzugt `npm run tools:*`
+- Host-Node 22.13+ ist optional für Contributor-Tooling; bevorzugt `npm run tools:*`
 
 ## Repository-Layout
 
@@ -114,7 +114,7 @@ npm run tools:test
 npm run verify:plugins    # plugin.json + createPlugin Smoke-Check
 ```
 
-Mit lokalem Node ≥ 20.11:
+Mit lokalem Node ≥ 22.13 (22.x) oder ≥ 24:
 
 ```bash
 npm ci

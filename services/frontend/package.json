@@ -11,6 +11,7 @@
     "test": "node --import tsx --test src/probes.test.ts src/lib/api.test.ts src/lib/calendar-utils.test.ts src/lib/heatmap-chart-data.test.ts src/lib/region-tree.test.ts src/lib/map-events.test.ts src/lib/event-calendar.test.ts src/lib/accent-theme.test.ts src/lib/event-list-filters.test.ts"
   },
   "dependencies": {
+    "@fontsource-variable/roboto": "^6.0.1",
     "@openeventhub/shared": "0.2.0",
     "@tanstack/react-query": "^5.69.0",
     "class-variance-authority": "^0.7.1",

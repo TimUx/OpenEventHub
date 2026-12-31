@@ -64,7 +64,7 @@ Docs **nicht** abschwächen, um unvollständigen Code abzubilden — den Code re
 - [ ] Milestone in `docs/ROADMAP.md` als `done` markiert
 - [ ] Review-Datei vorhanden
 - [ ] README „Current status“ zeigt auf den neuen Milestone
-- [ ] Compose-Default-Image-Tags aktualisiert, wenn Services ausgeliefert werden
+- [ ] Default-Image-Tags in Compose, Stack, `.env.example` und `docs/DOCKER_STACK.md` (DE/EN) auf die neue Version gesetzt; `npm run validate:versions` prüft das
 - [ ] `npm run validate:compose` (und `validate:stack`, wenn Stack geändert)
 - [ ] CI auf `main` grün
 - [ ] Tag `vX.Y.Z` gepusht (löst Image-Publish aus)

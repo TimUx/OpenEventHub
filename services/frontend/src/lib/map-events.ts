@@ -21,6 +21,22 @@ export function eventHasCoordinates(event: ApiEvent): boolean {
   return getEventCoordinates(event) !== null;
 }
 
+/** True when a deep-linked event is not part of the loaded list and has to be fetched by id. */
+export function isDeepLinkMissing(events: readonly ApiEvent[], eventId: string | null): boolean {
+  return Boolean(eventId) && !events.some((event) => event.id === eventId);
+}
+
+/** Add a separately fetched deep-link target to the list without duplicating it. */
+export function withDeepLinkedEvent(
+  events: readonly ApiEvent[],
+  linked: ApiEvent | null | undefined,
+): readonly ApiEvent[] {
+  if (!linked || !isDeepLinkMissing(events, linked.id)) {
+    return events;
+  }
+  return [...events, linked];
+}
+
 export function filterMapEvents(
   events: readonly ApiEvent[],
   {

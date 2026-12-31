@@ -14,7 +14,7 @@ GitHub Actions erzwingen dokumentationsgetriebene Quality Gates und SemVer-Relea
 ## CI-Jobs
 
 1. **Lint, Typecheck, Unit- & Contract-Tests** — Prettier, ESLint, `tsc`, `npm test`, `verify:plugins`
-2. **Compose-/Stack-Integrations-Validate** — `validate:compose`, `validate:stack`, `validate:monitoring`, `restore:dry-run`, Plugin-Contract
+2. **Compose-/Stack-Integrations-Validate** — `validate:compose`, `validate:stack`, `validate:versions`, `validate:monitoring`, `restore:dry-run`, Plugin-Contract
 3. **Docker-Build** — `api`, `frontend`, `admin`, `crawler` (Buildx, kein Push)
 4. **Security-Scan** — `npm audit --audit-level=critical`, Trivy-Filesystem (CRITICAL lässt das Gate scheitern; HIGH wird gemeldet)
 
@@ -39,6 +39,7 @@ npm run tools:check
 npm run verify:plugins
 npm run validate:compose
 npm run validate:stack
+npm run validate:versions
 npm run validate:monitoring
 npm run restore:dry-run
 ```

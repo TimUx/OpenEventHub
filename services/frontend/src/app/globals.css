@@ -4,6 +4,8 @@
 /* Flat design tokens inspired by FestSchmiede.
    Accent palettes: only WCAG-AA-safe primary ↔ primary-contrast pairs (see accent-theme.ts). */
 :root {
+  /* Self-hosted via @fontsource-variable/roboto: builds must not depend on Google Fonts. */
+  --font-sans: 'Roboto Variable';
   --background: #f5f7fa;
   --foreground: #1a1a1a;
   --muted: #5f6b7a;

@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { ApiEvent } from './api.js';
-import { eventHasCoordinates, filterMapEvents, getEventCoordinates } from './map-events.js';
+import {
+  eventHasCoordinates,
+  filterMapEvents,
+  getEventCoordinates,
+  isDeepLinkMissing,
+  withDeepLinkedEvent,
+} from './map-events.js';
 
 function event(partial: Partial<ApiEvent> & Pick<ApiEvent, 'id' | 'title'>): ApiEvent {
   return {
@@ -39,6 +45,26 @@ describe('map-events', () => {
     assert.deepEqual(getEventCoordinates(withCoords), { latitude: 48.11, longitude: 11.55 });
     assert.equal(eventHasCoordinates(withCoords), true);
     assert.equal(eventHasCoordinates(event({ id: '2', title: 'No venue' })), false);
+  });
+
+  it('detects deep links outside the loaded list', () => {
+    const events = [event({ id: 'a', title: 'Listed' })];
+    assert.equal(isDeepLinkMissing(events, null), false);
+    assert.equal(isDeepLinkMissing(events, 'a'), false);
+    assert.equal(isDeepLinkMissing(events, 'z'), true);
+    assert.equal(isDeepLinkMissing([], 'z'), true);
+  });
+
+  it('adds a separately loaded deep-link target exactly once', () => {
+    const events = [event({ id: 'a', title: 'Listed' })];
+    const linked = event({ id: 'z', title: 'Beyond the first 100' });
+    const merged = withDeepLinkedEvent(events, linked);
+    assert.deepEqual(
+      merged.map((item) => item.id),
+      ['a', 'z'],
+    );
+    assert.equal(withDeepLinkedEvent(merged, linked), merged);
+    assert.equal(withDeepLinkedEvent(events, undefined), events);
   });
 
   it('filters by query, category, region and date', () => {
