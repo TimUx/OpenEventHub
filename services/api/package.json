@@ -12,7 +12,7 @@
     "test": "node --import tsx --import reflect-metadata --test src/probes.test.ts src/api.contract.test.ts src/admin.contract.test.ts src/throttle-skip.test.ts src/admin/admin-events.bulk.test.ts src/admin/admin-regions.bulk.test.ts"
   },
   "dependencies": {
-    "@nestjs/bullmq": "^12.0.0",
+    "@nestjs/bullmq": "^12.1.0",
     "@nestjs/common": "^12.2.0",
     "@nestjs/core": "^12.6.3",
     "@nestjs/jwt": "^12.0.5",
@@ -27,7 +27,7 @@
     "bcryptjs": "^3.0.2",
     "bullmq": "^6.7.13",
     "graphql": "^17.1.0",
-    "ioredis": "^6.1.1",
+    "ioredis": "^6.2.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
