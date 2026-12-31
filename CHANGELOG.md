@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Local tooling requires Node 22.13+ (22.x) or 24+, matching the installed dependencies (Prisma, ESLint, graphql); containers already use Node 22
+- Frontend and Admin ship Roboto from the `@fontsource-variable/roboto` package instead of downloading it from Google Fonts during the build, which made image builds fail at random
 - Dependabot only checks npm and skips TypeScript versions that typescript-eslint does not support yet
 
 ## [0.28.5] - 2026-12-15

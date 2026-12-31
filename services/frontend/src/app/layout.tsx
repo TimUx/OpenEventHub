@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { Providers } from '../components/providers';
@@ -8,14 +7,8 @@ import { SiteHeader } from '../components/site-header';
 import { getDictionary } from '../i18n/get-dictionary';
 import { getRequestLocale } from '../i18n/request-locale';
 import { getSiteUrl } from '../lib/api';
+import '@fontsource-variable/roboto/wght.css';
 import './globals.css';
-
-const sans = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -80,7 +73,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning className={sans.variable}>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

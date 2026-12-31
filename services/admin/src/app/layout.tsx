@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { AdminShell } from '../components/admin-shell';
@@ -7,14 +6,8 @@ import { Providers } from '../components/providers';
 import { getDictionary } from '../i18n/get-dictionary';
 import { getRequestLocale } from '../i18n/request-locale';
 import { getAdminTitle } from '../lib/branding';
+import '@fontsource-variable/roboto/wght.css';
 import './globals.css';
-
-const sans = Roboto({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
@@ -38,7 +31,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale} className={sans.variable}>
+    <html lang={locale}>
       <body>
         <Providers locale={locale} dictionary={dictionary}>
           <AdminShell>{children}</AdminShell>
