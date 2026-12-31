@@ -5,7 +5,7 @@
   "description": "AI-powered open-source Event Intelligence Platform",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=20.11.0"
+    "node": "^22.13.0 || >=24.0.0"
   },
   "workspaces": [
     "packages/*",
@@ -21,6 +21,7 @@
     "build": "npm run build --workspaces --if-present",
     "validate:compose": "docker compose -f docker/compose/docker-compose.yml -f docker/compose/docker-compose.apps.yml -f docker/compose/docker-compose.ollama-gpu.yml --profile ollama --env-file .env.example config --quiet",
     "validate:stack": "docker compose -f docker/stack/docker-stack.yml -f docker/stack/docker-stack.ollama.yml -f docker/stack/docker-stack.ollama-gpu.yml --env-file .env.example config --quiet",
+    "validate:versions": "bash scripts/validate-versions.sh",
     "validate:monitoring": "docker compose -f docker/monitoring/docker-compose.monitoring.yml --env-file .env.example config --quiet",
     "restore:dry-run": "bash scripts/restore-dry-run.sh",
     "verify:plugins": "bash scripts/verify-plugins.sh",

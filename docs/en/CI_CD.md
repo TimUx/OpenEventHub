@@ -14,7 +14,7 @@ GitHub Actions enforce documentation-driven quality gates and SemVer releases.
 ## CI jobs
 
 1. **Lint, typecheck, unit & contract tests** — Prettier, ESLint, `tsc`, `npm test`, `verify:plugins`
-2. **Compose / Stack integration validate** — `validate:compose`, `validate:stack`, `validate:monitoring`, `restore:dry-run`, plugin contract
+2. **Compose / Stack integration validate** — `validate:compose`, `validate:stack`, `validate:versions`, `validate:monitoring`, `restore:dry-run`, plugin contract
 3. **Docker build** — `api`, `frontend`, `admin`, `crawler` (Buildx, no push)
 4. **Security scan** — `npm audit --audit-level=critical`, Trivy filesystem (CRITICAL fails the gate; HIGH is reported)
 
@@ -39,6 +39,7 @@ npm run tools:check
 npm run verify:plugins
 npm run validate:compose
 npm run validate:stack
+npm run validate:versions
 npm run validate:monitoring
 npm run restore:dry-run
 ```

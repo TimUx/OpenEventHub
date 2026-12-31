@@ -64,7 +64,7 @@ Do **not** weaken docs to match incomplete code — fix the code.
 - [ ] `docs/ROADMAP.md` milestone marked `done`
 - [ ] Review file present
 - [ ] README “Current status” points at the new milestone
-- [ ] Compose default image tags updated when services ship
+- [ ] Default image tags in Compose, Stack, `.env.example` and `docs/DOCKER_STACK.md` (DE/EN) set to the new version; `npm run validate:versions` checks this
 - [ ] `npm run validate:compose` (and `validate:stack` when Stack changed)
 - [ ] CI green on `main`
 - [ ] Tag `vX.Y.Z` pushed (triggers image publish)

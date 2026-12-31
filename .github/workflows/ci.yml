@@ -79,6 +79,9 @@ jobs:
       - name: Validate Docker Stack
         run: npm run validate:stack
 
+      - name: Validate default image versions
+        run: npm run validate:versions
+
       - name: Validate monitoring overlay
         run: npm run validate:monitoring
 

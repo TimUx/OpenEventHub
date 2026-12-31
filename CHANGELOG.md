@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- "Show on map" now works for events outside the first 100: the map loads the linked event on its own and highlights its marker once it is available
+- Docker Stack defaults and the documented deploy command use the current release instead of 0.21.0; `npm run validate:versions` (CI) keeps Compose, Stack, `.env.example` and docs in line with `package.json`
+
+### Changed
+
+- Local tooling requires Node 22.13+ (22.x) or 24+, matching the installed dependencies (Prisma, ESLint, graphql); containers already use Node 22
+- Dependabot only checks npm and skips TypeScript versions that typescript-eslint does not support yet
+
 ## [0.28.5] - 2026-12-15
 
 ### Changed

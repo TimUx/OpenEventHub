@@ -13,12 +13,18 @@ import { RegionFilter } from './region-filter';
 import { useI18n } from '../i18n/i18n-provider';
 import {
   formatEventDate,
+  getEvent,
   getPublicApiBase,
   listCategories,
   listRegions,
   type ApiEvent,
 } from '../lib/api';
-import { eventHasCoordinates, filterMapEvents } from '../lib/map-events';
+import {
+  eventHasCoordinates,
+  filterMapEvents,
+  isDeepLinkMissing,
+  withDeepLinkedEvent,
+} from '../lib/map-events';
 
 const EventMap = dynamic(() => import('./event-map'), {
   ssr: false,
@@ -48,13 +54,25 @@ export function MapBrowser() {
   const [selectedId, setSelectedId] = useState<string | null>(eventFromUrl);
 
   const {
-    data: events = [],
+    data: listedEvents,
     isLoading,
     error,
   } = useQuery({
     queryKey: ['events', 'map'],
     queryFn: () => fetchEvents(t('map.error')),
   });
+
+  // The list is capped, so a deep-linked event may have to be fetched on its own.
+  const { data: linkedEvent, isLoading: isLinkedEventLoading } = useQuery({
+    queryKey: ['events', 'map', 'linked', eventFromUrl],
+    queryFn: () => getEvent(eventFromUrl ?? ''),
+    enabled: listedEvents !== undefined && isDeepLinkMissing(listedEvents, eventFromUrl),
+  });
+
+  const events = useMemo(
+    () => withDeepLinkedEvent(listedEvents ?? [], linkedEvent),
+    [listedEvents, linkedEvent],
+  );
 
   const { data: categories = [] } = useQuery({
     queryKey: ['categories'],
@@ -85,12 +103,12 @@ export function MapBrowser() {
 
   useEffect(() => {
     if (selectedId && !filtered.some((event) => event.id === selectedId)) {
-      // Keep deep-linked selection until events finish loading.
-      if (events.length > 0) {
+      // Keep deep-linked selection until the list and the linked event finish loading.
+      if (events.length > 0 && !isLinkedEventLoading) {
         setSelectedId(null);
       }
     }
-  }, [filtered, selectedId, events.length]);
+  }, [filtered, selectedId, events.length, isLinkedEventLoading]);
 
   function clearFilters() {
     setQuery('');

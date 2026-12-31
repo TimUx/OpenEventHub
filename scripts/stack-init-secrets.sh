@@ -50,5 +50,5 @@ echo
 echo "Label a storage node before deploy:"
 echo "  docker node update --label-add oeh.storage=true <node-id>"
 echo "Deploy:"
-echo "  export SERVICE_VERSION=0.17.0 GITHUB_OWNER=timux"
+echo "  export SERVICE_VERSION=$(sed -n 's/^  \"version\": \"\(.*\)\",$/\1/p' package.json) GITHUB_OWNER=timux"
 echo "  docker stack deploy -c docker/stack/docker-stack.yml openeventhub"
