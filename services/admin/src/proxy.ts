@@ -7,7 +7,7 @@ import {
 } from '@openeventhub/shared';
 import { NextResponse, type NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   const response = NextResponse.next();
   const existing = request.cookies.get(LOCALE_COOKIE)?.value;
 

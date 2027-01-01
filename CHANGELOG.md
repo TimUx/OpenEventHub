@@ -9,13 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- "Show on map" now works for events outside the first 100: the map loads the linked event on its own and highlights its marker once it is available
+- "Show on map" now works for events outside the first 100: the map loads the linked event on its own and highlights its marker once it is available, and keeps it in view no matter how fast the API answers
 - Docker Stack defaults and the documented deploy command use the current release instead of 0.21.0; `npm run validate:versions` (CI) keeps Compose, Stack, `.env.example` and docs in line with `package.json`
 
 ### Changed
 
 - Local tooling requires Node 22.13+ (22.x) or 24+, matching the installed dependencies (Prisma, ESLint, graphql); containers already use Node 22
 - Frontend and Admin ship Roboto from the `@fontsource-variable/roboto` package instead of downloading it from Google Fonts during the build, which made image builds fail at random
+- Upgraded Next.js to 16.5 (Turbopack builds); the locale middleware is now `proxy.ts`. Supported browsers: Chrome, Edge and Firefox 111+, Safari 16.4+
 - Dependabot only checks npm and skips TypeScript versions that typescript-eslint does not support yet
 
 ## [0.28.5] - 2026-12-15
