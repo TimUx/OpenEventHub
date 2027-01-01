@@ -128,6 +128,8 @@ export function EventMap({
     map.invalidateSize();
 
     // Markers were rebuilt: restore the selection (e.g. a deep link that was set before loading).
+    // No view change here is animated: Leaflet would finish a running zoom animation afterwards
+    // and move the map away from a selection that arrives in the meantime.
     const selected = selectedIdRef.current
       ? markersRef.current.get(selectedIdRef.current)
       : undefined;
@@ -139,7 +141,7 @@ export function EventMap({
     }
 
     if (latLngs.length === 1) {
-      map.setView(latLngs[0]!, 14, { animate: true });
+      map.setView(latLngs[0]!, 14, { animate: false });
       return;
     }
 
@@ -147,12 +149,12 @@ export function EventMap({
       map.fitBounds(L.latLngBounds(latLngs), {
         padding: [48, 48],
         maxZoom: 15,
-        animate: true,
+        animate: false,
       });
       return;
     }
 
-    map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: true });
+    map.setView(DEFAULT_CENTER, DEFAULT_ZOOM, { animate: false });
   }, [events]);
 
   useEffect(() => {
