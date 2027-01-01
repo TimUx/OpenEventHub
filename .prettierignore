@@ -10,3 +10,4 @@ CHANGELOG.md
 LICENSE
 # Binding product documentation — content-owned, not auto-reformatted
 docs/**
+next-env.d.ts
