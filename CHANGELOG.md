@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.28.6] - 2027-01-01
 
 ### Fixed
 
@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Frontend and Admin ship Roboto from the `@fontsource-variable/roboto` package instead of downloading it from Google Fonts during the build, which made image builds fail at random
 - Upgraded Next.js to 16.5 (Turbopack builds); the locale middleware is now `proxy.ts`. Supported browsers: Chrome, Edge and Firefox 111+, Safari 16.4+
 - Dependabot only checks npm and skips TypeScript versions that typescript-eslint does not support yet
+- Updated dependencies: @nestjs/common 12.7.6, @nestjs/bullmq 12.1.0, @nestjs/jwt 12.0.6, @nestjs/swagger 12.1.3, @nestjs/throttler 6.8.0, bullmq 6.9.5, ioredis 6.2.0, @tanstack/react-query 5.109.0, lucide-react 1.96.0, tailwind-merge 3.7.3, @playwright/test 1.66.1, prettier 3.10.3 and eslint-config-prettier 10.2.0
+- Aligned platform and service package/image versions for the patch release
 
 ## [0.28.5] - 2026-12-15
 
